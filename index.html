@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一天，重啟人生｜Dan Koe 互動式教學</title>
+<meta name="description" content="把 Dan Koe 的文章變成可以動手做的互動教學：七個觀念、九個心智階段、控制迴圈模擬器、一日重啟清單與人生遊戲卡產生器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+.nw{white-space:nowrap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#b97f1e; --gold-deep:#8f5f10; --gold-soft:#f7e3b8; --gold-pale:#fdf3d8;
+  --navy:#17324f; --navy-deep:#0e2237; --cream:#fff8ec; --paper:#fffdf6;
+  --ink:#2c2620; --muted:#5c5344; --line:#e8d9b8; --red:#c0392b; --green:#2e7d4f;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",sans-serif;background:var(--cream);color:var(--ink);font-size:22px;line-height:1.75;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy);text-decoration:none}
+h1,h2,h3{line-height:1.35;color:var(--navy)}
+h2{font-size:40px;font-weight:900}
+h3{font-size:28px;font-weight:700}
+p,li{font-size:22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+section{padding:84px 0}
+.sec-tag{display:inline-block;background:var(--navy);color:#fff;font-size:20px;font-weight:700;padding:8px 20px;border-radius:999px;margin-bottom:18px}
+.sec-intro{font-size:24px;color:var(--muted);margin-top:14px;max-width:820px}
+.goldline{width:88px;height:6px;background:var(--gold);border-radius:3px;margin:22px 0 0}
+/* 進度條 */
+#progressBar{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,var(--gold),#e8b64c);width:0%;z-index:200}
+/* 表頭 */
+header{position:sticky;top:0;z-index:100;background:rgba(255,248,236,.97);border-bottom:2px solid var(--line)}
+.header-in{max-width:1180px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:26px;font-weight:900;color:var(--navy);white-space:nowrap}
+.brand b{color:var(--gold-deep)}
+nav.mainnav{display:flex;gap:6px;align-items:center}
+nav.mainnav a{font-size:20px;font-weight:700;color:var(--navy);padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav.mainnav a:hover{background:var(--gold-soft)}
+.burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;font-size:22px;font-weight:700;padding:10px 18px;cursor:pointer;min-height:52px}
+/* 首屏 */
+.hero{padding:70px 0 60px;background:linear-gradient(180deg,#fff3d0 0%,var(--cream) 78%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:64px;font-weight:900;line-height:1.2}
+.hero h1 span{color:var(--gold-deep)}
+.hero .lead{font-size:28px;font-weight:700;color:var(--navy);margin-top:20px}
+.hero .sub{font-size:22px;color:var(--muted);margin-top:14px}
+.hero-cta{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-size:22px;font-weight:700;padding:16px 34px;border-radius:999px;border:0;cursor:pointer;min-height:60px}
+.btn:hover{background:var(--navy-deep)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--gold-deep)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.hero-img{border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(23,50,79,.22);border:6px solid #fff}
+.hero-img figcaption{font-size:20px;color:var(--muted);background:#fff;padding:12px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 12px;text-align:center}
+.stat .num{font-size:56px;font-weight:900;color:var(--gold-deep);line-height:1.1}
+.stat .lbl{font-size:20px;color:var(--muted);margin-top:6px}
+/* 跑馬燈 */
+.marquee{background:var(--navy);color:#ffe9b0;overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:slide 30s linear infinite;font-size:22px;font-weight:700}
+.marquee-track span{margin:0 28px}
+.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* 怎麼用 */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.how-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:32px 26px;position:relative}
+.how-card .step-no{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.how-card h3{margin-bottom:10px}
+.how-card p{color:var(--muted)}
+/* 觀念卡 */
+.chapter{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:44px 40px;margin-top:44px;position:relative}
+.chapter.alt{background:#fff}
+.chapter .ch-no{position:absolute;top:-26px;left:34px;background:var(--gold);color:#fff;font-size:22px;font-weight:900;padding:8px 22px;border-radius:999px}
+.quote{margin-top:26px;background:var(--gold-pale);border-left:8px solid var(--gold);border-radius:0 16px 16px 0;padding:22px 26px;font-size:26px;font-weight:700;color:var(--navy)}
+.chapter img.ph{border-radius:20px;margin-top:28px;box-shadow:0 10px 28px rgba(23,50,79,.16)}
+.chapter figcaption{font-size:20px;color:var(--muted);margin-top:12px}
+.chapter .body p{margin-top:16px}
+.chapter .body p b{color:var(--navy)}
+/* 切換對照 */
+.toggle-wrap{display:flex;gap:14px;margin:28px 0 0;flex-wrap:wrap}
+.toggle-btn{flex:1;min-width:220px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:18px 20px;font-size:22px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit}
+.toggle-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.compare{margin-top:22px;border-radius:18px;padding:28px;background:var(--gold-pale);border:2px solid var(--gold-soft)}
+.compare h3{margin-bottom:12px}
+.compare ul{list-style:none}
+.compare li{font-size:22px;padding:10px 0 10px 40px;position:relative}
+.compare li::before{content:"✓";position:absolute;left:0;top:10px;color:var(--green);font-weight:900;font-size:24px}
+.compare li.bad::before{content:"✕";color:var(--red)}
+.compare .verdict{margin-top:16px;font-size:24px;font-weight:700;color:var(--navy)}
+/* 小測驗 */
+.quiz-q{background:#fff;border:2px solid var(--line);border-radius:20px;padding:28px;margin-top:24px}
+.quiz-q h3{font-size:24px;margin-bottom:8px}
+.quiz-q .scene{color:var(--muted);margin-bottom:18px}
+.quiz-opts{display:grid;gap:12px}
+.quiz-opt{text-align:left;background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:16px 20px;font-size:22px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.quiz-opt:hover{border-color:var(--gold)}
+.quiz-opt.right{background:#e6f4ea;border-color:var(--green)}
+.quiz-opt.wrong{background:#fdeceb;border-color:var(--red)}
+.quiz-opt:disabled{cursor:default;opacity:.85}
+.quiz-fb{margin-top:16px;font-size:22px;font-weight:700;color:var(--navy);display:none}
+.quiz-fb.show{display:block}
+.quiz-score{margin-top:28px;font-size:26px;font-weight:900;color:var(--navy);text-align:center}
+/* 循環圖解 */
+.loop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.loop-step{background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 22px;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.loop-step .n{font-size:22px;font-weight:900;color:var(--gold-deep)}
+.loop-step .t{font-size:22px;font-weight:700;color:var(--navy);margin-top:4px}
+.loop-step.on{background:var(--navy);border-color:var(--navy)}
+.loop-step.on .n,.loop-step.on .t{color:#ffe9b0}
+.loop-detail{margin-top:22px;background:var(--gold-pale);border-radius:18px;padding:26px 28px;font-size:22px;min-height:120px}
+.loop-detail b{color:var(--navy);font-size:24px}
+.loop-note{margin-top:18px;font-size:22px;color:var(--muted);text-align:center}
+/* 心智滑桿 */
+.stage-box{margin-top:30px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:30px}
+.stage-box input[type=range]{width:100%;accent-color:var(--gold);height:40px}
+.stage-dots{display:flex;justify-content:space-between;margin:10px 4px 0}
+.stage-dots span{width:34px;height:34px;border-radius:50%;background:var(--gold-soft);color:var(--navy);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stage-dots span.on{background:var(--navy);color:#fff}
+.stage-now{margin-top:24px;text-align:center}
+.stage-now .s-name{font-size:34px;font-weight:900;color:var(--navy)}
+.stage-now .s-desc{font-size:22px;color:var(--muted);margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto}
+.stage-hint{margin-top:20px;text-align:center;font-size:22px;color:var(--gold-deep);font-weight:700}
+/* 控制迴圈 */
+.sim{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.sim-step{flex:1;min-width:150px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
+.sim-step .arrow{font-size:26px;color:var(--gold)}
+.sim-step.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sim-step.done{background:var(--gold-soft);color:var(--navy);border-color:var(--gold)}
+.sim-detail{margin-top:22px;background:var(--gold-pale);border-radius:18px;padding:26px 28px;font-size:22px;min-height:110px}
+.sim-detail b{color:var(--navy);font-size:24px}
+.sim-btns{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+/* 三要素拉桿 */
+.sliders{margin-top:34px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:30px}
+.slider-row{margin-bottom:22px}
+.slider-row label{font-size:22px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between}
+.slider-row label output{color:var(--gold-deep);font-weight:900}
+.slider-row input[type=range]{width:100%;accent-color:var(--gold);height:40px}
+.slider-tip{margin-top:8px;background:var(--gold-pale);border-radius:14px;padding:20px 24px;font-size:22px;font-weight:700;color:var(--navy)}
+/* 一日清單 */
+.day-group{margin-top:30px}
+.day-group h3{font-size:26px;margin-bottom:14px}
+.day-group h3 span{color:var(--gold-deep)}
+.check-list{list-style:none;display:grid;gap:12px}
+.check-list li{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px}
+.check-list label{display:flex;gap:16px;align-items:flex-start;cursor:pointer;font-size:22px}
+.check-list input{width:32px;height:32px;accent-color:var(--gold);flex-shrink:0;margin-top:4px;cursor:pointer}
+.check-list li.done{background:#eef7f0;border-color:var(--green)}
+.check-list li.done label{color:var(--muted);text-decoration:line-through}
+.day-progress{margin-top:30px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.day-progress .bar{height:26px;background:var(--gold-soft);border-radius:13px;overflow:hidden;margin-top:14px}
+.day-progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e8b64c);width:0%;transition:width .4s}
+.day-progress .pct{font-size:26px;font-weight:900;color:var(--navy)}
+.stamp{position:absolute;right:26px;top:22px;width:150px;height:150px;border:5px solid var(--red);border-radius:50%;color:var(--red);display:none;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:900;transform:rotate(-12deg);background:rgba(255,255,255,.75);line-height:1.3}
+.stamp.show{display:flex;animation:stampIn .4s ease}
+@keyframes stampIn{from{transform:rotate(-12deg) scale(2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+/* 遊戲卡 */
+.game-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.game-form .full{grid-column:1/-1}
+.game-form label{font-size:22px;font-weight:700;color:var(--navy);display:block;margin-bottom:8px}
+.game-form input,.game-form textarea{width:100%;font-size:22px;font-family:inherit;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.game-form textarea{min-height:90px;resize:vertical}
+.game-card{margin-top:30px;background:linear-gradient(160deg,#12304f,#1d4a73);color:#fff;border-radius:24px;padding:36px 34px;display:none;box-shadow:0 16px 36px rgba(23,50,79,.3)}
+.game-card.show{display:block}
+.game-card h3{color:#ffe9b0;font-size:30px;text-align:center}
+.game-card .gc-row{margin-top:18px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+.game-card .gc-row b{color:#ffe9b0;font-size:20px;display:block;margin-bottom:4px}
+.game-card .gc-row span{font-size:24px;font-weight:700}
+.copy-note{margin-top:16px;font-size:20px;color:#ffe9b0;display:none}
+.copy-note.show{display:block}
+/* 導覽圓點 */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{width:16px;height:16px;border-radius:50%;background:#d8c49a;border:2px solid #fff;display:block;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.dots a.on{background:var(--gold-deep);transform:scale(1.35)}
+/* 來源 */
+.source{background:#fff;border:2px solid var(--line);border-radius:22px;padding:34px 32px;margin-top:44px}
+.source h2{font-size:28px;margin-bottom:12px}
+.source p{margin-top:10px}
+.source a{color:var(--gold-deep);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+/* 頁尾 */
+footer{background:var(--navy-deep);color:#fff;padding:54px 0 60px;text-align:center}
+footer p{font-size:22px;line-height:2}
+footer a{color:#ffe9b0;text-decoration:underline}
+/* 升起 */
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1 !important;transform:none !important}
+/* 手機 */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero h1{font-size:48px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .how-grid{grid-template-columns:1fr}
+  .loop-grid{grid-template-columns:1fr}
+  .game-form{grid-template-columns:1fr}
+  .dots{display:none}
+  nav.mainnav{position:absolute;top:78px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:10px 20px 20px;border-bottom:2px solid var(--line);display:none}
+  nav.mainnav.open{display:flex}
+  nav.mainnav a{font-size:22px;padding:14px 12px}
+  .burger{display:block}
+}
+@media (max-width:560px){
+  body{word-break:normal;overflow-wrap:anywhere}
+  section{padding:60px 0}
+  h2{font-size:32px}
+  .hero h1{font-size:42px}
+  .chapter{padding:36px 22px}
+  .wrap{padding:0 18px}
+  .quote{font-size:24px}
+  .stat .num{font-size:44px}
+}
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+<header>
+  <div class="header-in">
+    <a class="brand" id="brandTop" href="#">一天，<b>重啟人生</b></a>
+    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mainNav">選單 ☰</button>
+    <nav class="mainnav" id="mainNav">
+      <a href="#how">怎麼用</a>
+      <a href="#c1">先變身分</a>
+      <a href="#c2">隱藏目標</a>
+      <a href="#c3">身分循環</a>
+      <a href="#c4">心智階段</a>
+      <a href="#c5">控制迴圈</a>
+      <a href="#c6">一日流程</a>
+      <a href="#c7">人生遊戲</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="sec-tag">互動式教學・動手做</span>
+        <h1>一天，<span>重啟人生</span></h1>
+        <p class="lead">先換成那個人，結果才會跟著來。</p>
+        <p class="sub">新年願望年年失敗，不是你不夠努力，是改錯了地方。這一頁把 Dan Koe 的文章變成七個可以動手做的觀念：看懂身分怎麼綁住你，再用一天把人生轉向。</p>
+        <div class="hero-cta">
+          <a class="btn gold" href="#how">開始重啟</a>
+          <a class="btn ghost" href="#c6">直接做一日流程</a>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <img src="images/IMG-001.webp" alt="一個人背著背包站在山頂，看著日出照亮層層山巒">
+        <figcaption>新的一天，從換一個眼光看自己開始。</figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="7">7</div><div class="lbl">個觀念</div></div>
+      <div class="stat"><div class="num" data-count="9">9</div><div class="lbl">個心智階段</div></div>
+      <div class="stat"><div class="num" data-count="30">30</div><div class="lbl">個一日提問</div></div>
+      <div class="stat"><div class="num" data-count="8">8</div><div class="lbl">步身分循環</div></div>
+    </div>
+  </div>
+</section>
+<!-- 跑馬燈 -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- 怎麼用 -->
+<section id="how">
+  <div class="wrap">
+    <span class="sec-tag">先看這裡</span>
+    <h2>怎麼用這頁</h2>
+    <div class="goldline"></div>
+    <p class="sec-intro">不用一次讀完。照下面三步走，讀一章、做一個練習，晚上就能帶走一張屬於自己的人生遊戲卡。</p>
+    <div class="how-grid">
+      <div class="how-card reveal"><div class="step-no">1</div><h3>讀觀念</h3><p>七章每一章都是一句話就能帶走的重點，配一張圖或一個圖解，先看懂，再往下做。</p></div>
+      <div class="how-card reveal"><div class="step-no">2</div><h3>做練習</h3><p>每一章都有真的能點的東西：切換對照、小測驗、可點圖解、滑桿、模擬器，點一點就知道自己卡在哪裡。</p></div>
+      <div class="how-card reveal"><div class="step-no">3</div><h3>走一日流程</h3><p>早上挖自己、白天打斷自動駕駛、晚上整合成計畫。勾選清單會記住你的進度，全部完成會蓋上一個章。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 第一章 -->
+<section id="c1">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="ch-no">第一章</span>
+      <span class="sec-tag">觀念一</span>
+      <h2>先變成那個人</h2>
+      <div class="goldline"></div>
+      <div class="body">
+        <p>每年立下的願望，十個裡面有八、九個撐不到年底。問題不在意志力，而在順序搞反了：大家都先改行動，早起、節食、運動，卻沒改行動底下那個「我是誰」。</p>
+        <p>行動是身分的產物。一個覺得自己「就是不愛運動的人」，再怎麼排課表都會找理由跳過；一個已經把自己當成「每天會動一動的人」，不用靠意志力也會出門。想去的地方，先住進那個人的腦袋裡。</p>
+        <p>點一點下面兩種做法，看看結果差在哪裡。</p>
+      </div>
+      <figure>
+        <img class="ph" src="images/IMG-002.webp" alt="一個人站在大鏡子前，看見鏡子裡更自信的自己">
+        <figcaption>鏡子裡的那個人，就是你要先成為的樣子。</figcaption>
+      </figure>
+      <div class="toggle-wrap">
+        <button class="toggle-btn on" id="btnAction" type="button">只改行動</button>
+        <button class="toggle-btn" id="btnIdentity" type="button">先改身分</button>
+      </div>
+      <div class="compare" id="compareBox">
+        <h3 id="compareTitle">只改行動，會發生什麼事</h3>
+        <ul id="compareList">
+          <li class="bad">靠意志力硬撐，累了就停下來</li>
+          <li class="bad">每天都要跟自己討價還價</li>
+          <li class="bad">一破功就覺得全盤皆輸，乾脆放棄</li>
+          <li class="bad">外在變了一點，裡面還是原來的自己</li>
+        </ul>
+        <p class="verdict" id="compareVerdict">結論：行動改了，身分沒改，遲早彈回原地。</p>
+      </div>
+      <p class="quote">金句：先成為那個人，行動自然會跟上。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第二章 -->
+<section id="c2">
+  <div class="wrap">
+    <div class="chapter alt">
+      <span class="ch-no">第二章</span>
+      <span class="sec-tag">觀念二</span>
+      <h2>行為背後，都有隱藏目標</h2>
+      <div class="goldline"></div>
+      <div class="body">
+        <p>每一個行為背後都有一個目標，連你最討厭的那個行為也不例外。拖延、逃避、一直待在不喜歡的工作裡，看起來像懶，其實是在保護某個東西：不被評斷、不必冒險、不用承認自己失敗。</p>
+        <p>所以別再罵自己懶。先問一句：這個行為，正在幫我守住什麼？答案一出來，改變才有下手的地方。下面三個情境，猜猜看每個行為背後的隱藏目標是什麼。</p>
+      </div>
+      <div class="quiz-q" data-answer="0">
+        <h3>情境一：交件拖延</h3>
+        <p class="scene">小安每次要交出作品，總是拖到最後一刻，明明早就做得差不多了，就是不肯按下送出。</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button">怕交出去之後被評斷，拖著就不用面對評價</button>
+          <button class="quiz-opt" type="button">只是單純喜歡熬夜趕工的刺激感</button>
+          <button class="quiz-opt" type="button">想等靈感更好一點再交</button>
+        </div>
+        <p class="quiz-fb">答對了。拖延不是懶，是在保護自己不被評斷。想通這一點，解法就不是逼自己早點交，而是先練習把「被評斷」跟「我這個人好不好」分開。</p>
+      </div>
+      <div class="quiz-q" data-answer="1">
+        <h3>情境二：不想走的工作</h3>
+        <p class="scene">阿哲討厭現在的工作三年了，每天抱怨，履歷卻一次也沒投過。</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button">他其實很喜歡這份工作，只是愛抱怨</button>
+          <button class="quiz-opt" type="button">留在熟悉的地方最安全，還有理由可以怪環境</button>
+          <button class="quiz-opt" type="button">他不知道外面有其他工作</button>
+        </div>
+        <p class="quiz-fb">答對了。待在討厭的地方，有時候是因為那裡夠熟悉、夠安全，而且可以把不如意都怪給環境。離開，等於要自己負起責任。</p>
+      </div>
+      <div class="quiz-q" data-answer="2">
+        <h3>情境三：按掉的鬧鐘</h3>
+        <p class="scene">小琪連續一個月說要早起運動，鬧鐘每天響，她每天按掉，起床後又自責一整天。</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" type="button">她的鬧鐘壞了</button>
+          <button class="quiz-opt" type="button">她其實不喜歡運動</button>
+          <button class="quiz-opt" type="button">保護「我還沒開始，所以還沒失敗」的感覺</button>
+        </div>
+        <p class="quiz-fb">答對了。還沒開始，就還沒失敗。按掉鬧鐘守住的，是「我其實可以，只是還沒做」的那個想像。想改變，先把第一步縮小到不可能失敗。</p>
+      </div>
+      <p class="quiz-score" id="quizScore">小測驗：還沒開始作答</p>
+      <p class="quote">金句：你不是懶，你只是在保護一個還沒被看見的目標。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第三章 -->
+<section id="c3">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="ch-no">第三章</span>
+      <span class="sec-tag">觀念三</span>
+      <h2>身分循環：你怎麼變成現在的你</h2>
+      <div class="goldline"></div>
+      <div class="body">
+        <p>身分不是天生的，是一圈一圈轉出來的。一個目標會改變你看世界的方式，你只會學到跟目標有關的事，行動久了變成習慣，習慣久了變成「我是這種人」，最後你會拼命捍衛這個形象，連新的目標都繞著它長。</p>
+        <p>這就是為什麼改變這麼難：你要改的不只是一個習慣，是整圈迴路。點一點下面八步，看看每一站在做什麼。</p>
+      </div>
+      <div class="loop-grid" id="loopGrid"></div>
+      <div class="loop-detail" id="loopDetail"><b>點上面任何一步</b><br>這裡會出現那一步在說什麼，以及它怎麼把你推向下一步。</div>
+      <p class="loop-note">第八步走完，會回到第一步：新的身分，會長出新的目標。</p>
+      <p class="quote">金句：身分是一圈轉出來的，轉向也是從其中一步開始。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第四章 -->
+<section id="c4">
+<div class="wrap">
+<div class="chapter alt">
+<span class="ch-no">第四章</span>
+<span class="sec-tag">觀念四</span>
+<h2>心智九個階段：你現在站在哪一層</h2>
+<div class="goldline"></div>
+<div class="body">
+<p>心長大也有階段。心理學家把自我發展分成九層，從想到什麼就做什麼，一路走到自己與生活的界線融化。重點不是爬到最高層，而是先認出自己現在站在哪一層：大多數人都卡在第三到第五層，守著別人給的規則，捍衛一個從來沒認真選過的身分。</p>
+<p>拉動下面的滑桿，看看每一層長什麼樣子。</p>
+</div>
+<div class="stage-box">
+<input type="range" id="stageRange" min="1" max="9" step="1" value="4" aria-label="心智階段滑桿">
+<div class="stage-dots" id="stageDots"></div>
+<div class="stage-now">
+<div class="s-name" id="stageName">第 4 層：自我覺察</div>
+<p class="s-desc" id="stageDesc"></p>
+</div>
+<p class="stage-hint">大多數人落在第 3 到第 5 層，正在學著為自己做主。</p>
+</div>
+<p class="quote">金句：先認出自己站在哪一層，才知道下一步往哪裡走。</p>
+</div>
+</div>
+</section>
+
+<!-- 第五章 -->
+<section id="c5">
+<div class="wrap">
+<div class="chapter">
+<span class="ch-no">第五章</span>
+<span class="sec-tag">觀念五</span>
+<h2>成功三要素與控制迴圈</h2>
+<div class="goldline"></div>
+<div class="body">
+<p>聰明不是考試分數，是拿到自己想要的東西的能力。拿到想要的東西，靠的是一個不斷修正的迴圈，跟恆溫器、跟掌舵是同一套道理：先有目標，行動，量一量結果，比一比差多少，再修正、再行動，一圈一圈靠近。</p>
+<p>同一個迴圈，轉得順不順，看三個要素：行動力、機會、判斷力。先按「下一步」走一圈迴圈，再拉拉下面的拉桿，看看自己最弱的是哪一項。</p>
+</div>
+<figure>
+<img class="ph" src="images/IMG-003.webp" alt="一艘帆船朝著發光的燈塔航行，左邊有一個金色羅盤">
+<figcaption>燈塔是目標，羅盤是判斷，帆船每一次轉向，都是控制迴圈在走一圈。</figcaption>
+</figure>
+<div class="sim" id="simSteps"></div>
+<div class="sim-detail" id="simDetail"><b>按「下一步」開始走一圈</b><br>五步走完，你就完成了一次完整的修正迴圈。</div>
+<div class="sim-btns">
+<button class="btn gold" id="simNext" type="button">下一步</button>
+<button class="btn ghost" id="simReset" type="button">重新走一圈</button>
+</div>
+<div class="sliders">
+<div class="slider-row">
+<label>行動力 <output id="outAction">5</output></label>
+<input type="range" id="rangeAction" min="0" max="10" step="1" value="5" aria-label="行動力">
+</div>
+<div class="slider-row">
+<label>機會 <output id="outChance">5</output></label>
+<input type="range" id="rangeChance" min="0" max="10" step="1" value="5" aria-label="機會">
+</div>
+<div class="slider-row">
+<label>判斷力 <output id="outJudge">5</output></label>
+<input type="range" id="rangeJudge" min="0" max="10" step="1" value="5" aria-label="判斷力">
+</div>
+<div class="slider-tip" id="sliderTip"></div>
+</div>
+<p class="quote">金句：目標定方向，行動生結果，判斷讓每一圈都更靠近。</p>
+</div>
+</div>
+</section>
+
+<!-- 第六章 -->
+<section id="c6">
+<div class="wrap">
+<div class="chapter alt">
+<span class="ch-no">第六章</span>
+<span class="sec-tag">觀念六</span>
+<h2>一日重啟流程</h2>
+<div class="goldline"></div>
+<div class="body">
+<p>改變身分不用等一年，用一天就能啟動。早上挖自己，白天打斷自動駕駛，晚上把一天的發現整合成計畫。轉變的人通常會經過三個階段：先是受夠了現狀，再來是不知道下一步的摸索期，最後找到路，進步的速度會快得嚇人。</p>
+<p>下面是今天的清單，一項一項勾。勾過的會幫你記住，全部勾完會有一個章。</p>
+</div>
+<div class="day-group">
+<h3><span>早上</span>・挖自己</h3>
+<ul class="check-list" id="listMorning">
+<li><label><input type="checkbox" data-key="m1">寫下真正想要的是什麼，不是別人覺得你應該要的</label></li>
+<li><label><input type="checkbox" data-key="m2">寫下如果五年什麼都不改，一個平凡的星期二會長什麼樣子</label></li>
+<li><label><input type="checkbox" data-key="m3">寫下三年後想要的生活，越具體越好</label></li>
+<li><label><input type="checkbox" data-key="m4">寫下最害怕的事，寫出來它就小了一半</label></li>
+<li><label><input type="checkbox" data-key="m5">寫下要成為什麼樣的人，用一句話形容他</label></li>
+</ul>
+</div>
+<div class="day-group">
+<h3><span>白天</span>・打斷自動駕駛</h3>
+<ul class="check-list" id="listDay">
+<li><label><input type="checkbox" data-key="d1">11:00　問自己：現在做的事，是最重要的事嗎</label></li>
+<li><label><input type="checkbox" data-key="d2">13:30　吃好、喝水、動一動，身體先照顧好</label></li>
+<li><label><input type="checkbox" data-key="d3">15:15　現在的行動，對得起想成為的那個人嗎</label></li>
+<li><label><input type="checkbox" data-key="d4">17:00　今天有沒有為目標前進一步，哪怕很小</label></li>
+<li><label><input type="checkbox" data-key="d5">19:30　放下手機，好好陪一個重要的人</label></li>
+<li><label><input type="checkbox" data-key="d6">21:00　回顧今天：哪個選擇最像新的自己</label></li>
+</ul>
+</div>
+<div class="day-group">
+<h3><span>晚上</span>・整合成計畫</h3>
+<ul class="check-list" id="listNight">
+<li><label><input type="checkbox" data-key="n1">寫下今天最大的發現，一句話就好</label></li>
+<li><label><input type="checkbox" data-key="n2">寫下一年的任務：一年後要到哪裡</label></li>
+<li><label><input type="checkbox" data-key="n3">寫下一個月的頭目戰：這個月要打贏哪一場</label></li>
+<li><label><input type="checkbox" data-key="n4">寫下明天要做的兩三件小事，現在就排進行事曆</label></li>
+</ul>
+</div>
+<div class="day-progress">
+<div class="pct" id="dayPct">完成 0 / 15</div>
+<div class="bar"><i id="dayBar"></i></div>
+<div class="stamp" id="dayStamp">一日重啟<br>完成</div>
+</div>
+<p class="quote">金句：一天不夠改變一生，但夠你轉一次方向。</p>
+</div>
+</div>
+</section>
+
+<!-- 第七章 -->
+<section id="c7">
+<div class="wrap">
+<div class="chapter">
+<span class="ch-no">第七章</span>
+<span class="sec-tag">觀念七</span>
+<h2>把人生當遊戲</h2>
+<div class="goldline"></div>
+<div class="body">
+<p>把上面六章收成一個好玩的框架：人生是一場遊戲。願景是贏的畫面，反願景是輸了會掉進去的樣子，一年任務是主線，一個月頭目戰是眼前要打的王，每日任務是每天的小關卡，底線規則是無論如何都不破的規矩。</p>
+<p>遊戲的好處是輸了可以重來，關卡可以一關一關打。下面填一填，產生一張屬於你的人生遊戲卡。</p>
+</div>
+<figure>
+<img class="ph" src="images/IMG-004.webp" alt="一條插著旗子的小路蜿蜒上山，通往山頂的金色城堡">
+<figcaption>小路上的每一面旗子，都是一個打完的關卡。</figcaption>
+</figure>
+<div class="game-form">
+<div class="full"><label for="gVision">願景：贏的畫面長什麼樣子</label><input id="gVision" type="text" placeholder="例如：三年後，我每天做喜歡的工作，時間自己安排"></div>
+<div class="full"><label for="gAnti">反願景：如果什麼都不改，五年後會怎樣</label><input id="gAnti" type="text" placeholder="例如：五年後還在同一張桌子前，抱怨同一件事"></div>
+<div><label for="gYear">一年任務</label><input id="gYear" type="text" placeholder="例如：做出第一個能收費的作品"></div>
+<div><label for="gMonth">一個月頭目戰</label><input id="gMonth" type="text" placeholder="例如：這個月完成作品初版"></div>
+<div><label for="gDay">每日任務</label><input id="gDay" type="text" placeholder="例如：每天寫 500 字，雷打不動"></div>
+<div><label for="gRule">底線規則：絕對不破的規矩</label><input id="gRule" type="text" placeholder="例如：再忙也不熬夜透支身體"></div>
+</div>
+<div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap">
+<button class="btn gold" id="genCard" type="button">產生我的人生遊戲卡</button>
+<button class="btn ghost" id="copyCard" type="button" disabled>複製卡片文字</button>
+</div>
+<div class="game-card" id="gameCard">
+<h3>我的人生遊戲卡</h3>
+<div class="gc-row"><b>願景・贏的畫面</b><span id="gcVision"></span></div>
+<div class="gc-row"><b>反願景・輸了會怎樣</b><span id="gcAnti"></span></div>
+<div class="gc-row"><b>一年任務</b><span id="gcYear"></span></div>
+<div class="gc-row"><b>一個月頭目戰</b><span id="gcMonth"></span></div>
+<div class="gc-row"><b>每日任務</b><span id="gcDay"></span></div>
+<div class="gc-row"><b>底線規則</b><span id="gcRule"></span></div>
+</div>
+<p class="copy-note" id="copyNote">已經複製好了，貼到記事本或傳給自己，明天照著打。</p>
+<p class="quote">金句：人生是遊戲，關卡一關一關打，輸了重來就好。</p>
+</div>
+</div>
+</section>
+
+<!-- 來源說明 -->
+<section>
+<div class="wrap">
+<div class="source">
+<h2>來源與說明</h2>
+<p>這頁是互動式摘要與練習工具，作者是 Dan Koe，原文標題是 “How to fix your entire life in 1 day”。全頁內容都是用自己的話重新寫的摘要教學，完整原文請看原連結。</p>
+<p>原文連結：<a href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">https://x.com/thedankoe/status/2010751592346030461</a></p>
+<p>這篇文章在社群上被大量轉發與收藏。上面的練習、小測驗與清單，都是照著文章的觀念另外設計的，寫下來、做一遍，比讀十遍有用。</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>本網頁由 MUSE AI 製作</p>
+<p>出品人 <a href="https://www.bymyway.com/">大樹教練</a></p>
+<p>友善連結 <a href="https://event.bymyway.com/curated/rongtree/">榮樹下</a></p>
+<p><a href="https://event.bymyway.com/curated/skyteam/">顧問師天團・人才軍火庫</a></p>
+</footer>
+<!-- 段落導覽圓點 -->
+<nav class="dots" id="dotsNav" aria-label="段落導覽">
+<a href="#top" data-sec="top" aria-label="首屏"></a>
+<a href="#how" data-sec="how" aria-label="怎麼用"></a>
+<a href="#c1" data-sec="c1" aria-label="第一章"></a>
+<a href="#c2" data-sec="c2" aria-label="第二章"></a>
+<a href="#c3" data-sec="c3" aria-label="第三章"></a>
+<a href="#c4" data-sec="c4" aria-label="第四章"></a>
+<a href="#c5" data-sec="c5" aria-label="第五章"></a>
+<a href="#c6" data-sec="c6" aria-label="第六章"></a>
+<a href="#c7" data-sec="c7" aria-label="第七章"></a>
+</nav>
+<script>
+/* 跑馬燈 */
+(function(){
+var words=['先變成那個人','行為背後都有目標','身分是一圈轉出來的','認出自己在哪一層','目標・行動・感測・比較・再行動','早上挖自己','白天打斷自動駕駛','晚上整合成計畫','人生是一場遊戲','一天，轉一次方向'];
+var html=words.map(function(w){return '<span>'+w+'</span><i>◆</i>';}).join('');
+document.getElementById('marqueeTrack').innerHTML=html+html;
+})();
+/* 表頭回頂 */
+document.getElementById('brandTop').addEventListener('click',function(e){
+e.preventDefault();
+window.scrollTo({top:0,behavior:'smooth'});
+setTimeout(function(){ if(window.scrollY>2){ window.scrollTo({top:0,behavior:'instant'});}},700);
+});
+/* 漢堡選單 */
+var burger=document.getElementById('burgerBtn'), nav=document.getElementById('mainNav');
+burger.addEventListener('click',function(){
+var open=nav.classList.toggle('open');
+burger.setAttribute('aria-expanded',open?'true':'false');
+burger.textContent=open?'關閉 ✕':'選單 ☰';
+});
+nav.querySelectorAll('a').forEach(function(a){
+a.addEventListener('click',function(){
+nav.classList.remove('open');
+burger.setAttribute('aria-expanded','false');
+burger.textContent='選單 ☰';
+});
+});
+/* 頂部進度條 */
+var pbar=document.getElementById('progressBar');
+window.addEventListener('scroll',function(){
+var h=document.documentElement;
+var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+pbar.style.width=(p*100)+'%';
+},{passive:true});
+/* 升起 */
+var io=new IntersectionObserver(function(es){
+es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){
+el.style.opacity='0'; el.style.transform='translateY(26px)'; io.observe(el);
+});
+/* 滾輪數字 */
+var nio=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(!en.isIntersecting) return;
+var el=en.target, end=parseInt(el.dataset.count,10), t0=null;
+function tick(t){
+if(!t0) t0=t;
+var p=Math.min((t-t0)/900,1);
+el.textContent=Math.round(end*(1-Math.pow(1-p,3)));
+if(p<1) requestAnimationFrame(tick); else el.textContent=end;
+}
+requestAnimationFrame(tick); nio.unobserve(el);
+});
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){ nio.observe(el);});
+/* 導覽圓點 */
+var dotLinks=document.querySelectorAll('#dotsNav a');
+var secIds=['top','how','c1','c2','c3','c4','c5','c6','c7'];
+var dio=new IntersectionObserver(function(es){
+es.forEach(function(en){
+if(!en.isIntersecting) return;
+dotLinks.forEach(function(d){ d.classList.toggle('on', d.dataset.sec===en.target.id);});
+});
+},{rootMargin:'-40% 0px -55% 0px'});
+secIds.forEach(function(id){ var el=document.getElementById(id); if(el) dio.observe(el);});
+/* 第一章切換對照 */
+var cmpData={
+action:{title:'只改行動，會發生什麼事',verdict:'結論：行動改了，身分沒改，遲早彈回原地。',items:[
+['bad','靠意志力硬撐，累了就停下來'],
+['bad','每天都要跟自己討價還價'],
+['bad','一破功就覺得全盤皆輸，乾脆放棄'],
+['bad','外在變了一點，裡面還是原來的自己']]},
+identity:{title:'先改身分，會發生什麼事',verdict:'結論：身分換了，行動會自己跟上來。',items:[
+['','每天的選擇自動對齊新的自己'],
+['','不用靠意志力，習慣自己長出來'],
+['','破功一次也不怕，因為那不是「我」了'],
+['','別人問你是誰，你的答案已經不一樣了']]}
+};
+function setCompare(key){
+var d=cmpData[key];
+document.getElementById('compareTitle').textContent=d.title;
+document.getElementById('compareVerdict').textContent=d.verdict;
+document.getElementById('compareList').innerHTML=d.items.map(function(it){
+return '<li class="'+it[0]+'">'+it[1]+'</li>';
+}).join('');
+document.getElementById('btnAction').classList.toggle('on',key==='action');
+document.getElementById('btnIdentity').classList.toggle('on',key==='identity');
+}
+document.getElementById('btnAction').addEventListener('click',function(){ setCompare('action');});
+document.getElementById('btnIdentity').addEventListener('click',function(){ setCompare('identity');});
+/* 第二章小測驗 */
+var quizDone=0, quizRight=0;
+document.querySelectorAll('.quiz-q').forEach(function(q){
+var ans=parseInt(q.dataset.answer,10);
+q.querySelectorAll('.quiz-opt').forEach(function(btn,idx){
+btn.addEventListener('click',function(){
+if(q.dataset.done) return;
+q.dataset.done='1'; quizDone++;
+if(idx===ans){ btn.classList.add('right'); quizRight++;}
+else{ btn.classList.add('wrong'); q.querySelectorAll('.quiz-opt')[ans].classList.add('right');}
+q.querySelectorAll('.quiz-opt').forEach(function(b){ b.disabled=true;});
+q.querySelector('.quiz-fb').classList.add('show');
+document.getElementById('quizScore').textContent='小測驗：答對 '+quizRight+' / 3 題'+(quizDone===3?(quizRight===3?'，三題全對，你已經看穿隱藏目標了。':'，再讀一次第二章，隱藏目標就藏在行為後面。'):'');
+});
+});
+});
+/* 第三章身分循環 */
+var loopSteps=[
+['想要一個目標','心裡先冒出一個想要的東西：換工作、變健康、開始創作。目標一出現，眼睛就開始挑著看世界。'],
+['用目標的眼光看世界','同一個世界，目標不同，看到的東西就不同。想創業的人，走到哪都看到商機；想逃避的人，走到哪都看到危險。'],
+['只學對目標有用的事','注意力只留給跟目標有關的資訊，其他的自動過濾。你學到的，都是目標叫你學的。'],
+['行動，並且得到回饋','照著學到的去做，世界給你回饋：有用就繼續，沒用就調整。每一次回饋都在替你定型。'],
+['行為變成習慣','做久了不用想，身體自己會動。習慣一旦成形，就不需要意志力了。'],
+['習慣變成「我是這種人」','你開始這樣介紹自己：「我是個拖延的人」「我就是不愛運動」。習慣長成了身分。'],
+['拼命捍衛這個形象','為了讓自己前後一致，你會拒絕跟形象不合的機會，甚至替舊形象找理由。身分變成一座堡壘。'],
+['這個形象決定下一個目標','堡壘裡的人，只會許堡壘裡的願。新的目標又繞回第一步，整圈迴路就這樣一直轉下去。']
+];
+var loopGrid=document.getElementById('loopGrid');
+loopSteps.forEach(function(s,i){
+var b=document.createElement('button');
+b.type='button'; b.className='loop-step';
+b.innerHTML='<div class="n">第 '+(i+1)+' 步</div><div class="t">'+s[0]+'</div>';
+b.addEventListener('click',function(){
+loopGrid.querySelectorAll('.loop-step').forEach(function(x){ x.classList.remove('on');});
+b.classList.add('on');
+document.getElementById('loopDetail').innerHTML='<b>第 '+(i+1)+' 步：'+s[0]+'</b><br>'+s[1];
+});
+loopGrid.appendChild(b);
+});
+/* 第四章心智階段 */
+var stages=[
+['第 1 層：衝動','想到什麼就做什麼，衝動跟行動分不開，世界只有對跟錯兩種。'],
+['第 2 層：自我保護','世界看起來很危險，先學會保護自己，規則是拿來躲處罰的。'],
+['第 3 層：順從','團體的規則就是全部的現實，大家怎麼做，我就怎麼做。'],
+['第 4 層：自我覺察','開始發現心裡想的，跟外面要求的不一樣，第一次認真看自己的內在。'],
+['第 5 層：盡責','立下自己的原則，為自己的選擇負責，不再只照別人的劇本走。'],
+['第 6 層：個人主義','發現原則也會受環境影響，開始把原則拿鬆一點，容得下不同的看法。'],
+['第 7 層：策略家','會用系統思考，也看得見自己的盲點，一邊做事一邊修正自己。'],
+['第 8 層：建構覺察','看穿所有框架都只是好用的工具，連身分也只是其中一種說法。'],
+['第 9 層：合一','自己與生活的界線融化了，工作、休息、玩樂不再是三件分開的事，順著當下回應就好。']
+];
+var stageDots=document.getElementById('stageDots');
+stages.forEach(function(s,i){
+var sp=document.createElement('span'); sp.textContent=i+1; stageDots.appendChild(sp);
+});
+function setStage(n){
+document.getElementById('stageName').textContent=stages[n-1][0];
+document.getElementById('stageDesc').textContent=stages[n-1][1];
+stageDots.querySelectorAll('span').forEach(function(sp,i){ sp.classList.toggle('on',i===n-1);});
+}
+document.getElementById('stageRange').addEventListener('input',function(e){ setStage(parseInt(e.target.value,10));});
+setStage(4);
+/* 第五章控制迴圈模擬器 */
+var simSteps=[
+['設目標','先說清楚要去哪裡。目標越具體，迴圈越好轉。'],
+['行動','照著目標做點什麼，哪怕很小。沒有行動，就沒有資料。'],
+['感測結果','量一量發生了什麼：數字、回饋、身體的感覺，都是資料。'],
+['比較差距','把結果跟目標擺在一起看，差多少、在哪裡差。'],
+['修正，再行動','照著差距調整做法，回到第二步再走一圈。每一圈都更靠近一點。']
+];
+var simWrap=document.getElementById('simSteps');
+simSteps.forEach(function(s,i){
+var d=document.createElement('div');
+d.className='sim-step';
+d.innerHTML='<div class="arrow">'+(i+1)+'</div>'+s[0];
+simWrap.appendChild(d);
+});
+var simIdx=0;
+function renderSim(){
+simWrap.querySelectorAll('.sim-step').forEach(function(el,i){
+el.classList.toggle('on',i===simIdx);
+el.classList.toggle('done',i<simIdx);
+});
+if(simIdx<5){
+document.getElementById('simDetail').innerHTML='<b>第 '+(simIdx+1)+' 步：'+simSteps[simIdx][0]+'</b><br>'+simSteps[simIdx][1];
+}else{
+document.getElementById('simDetail').innerHTML='<b>一圈走完了</b><br>結果已經靠近目標一點了。按「重新走一圈」，迴圈會繼續轉，進步就是這樣一圈一圈來的。';
+}
+}
+document.getElementById('simNext').addEventListener('click',function(){
+if(simIdx<5){ simIdx++; renderSim();}
+});
+document.getElementById('simReset').addEventListener('click',function(){ simIdx=0; renderSim();});
+renderSim();
+/* 第五章三要素拉桿 */
+function sliderTip(){
+var a=+document.getElementById('rangeAction').value,
+c=+document.getElementById('rangeChance').value,
+j=+document.getElementById('rangeJudge').value;
+document.getElementById('outAction').textContent=a;
+document.getElementById('outChance').textContent=c;
+document.getElementById('outJudge').textContent=j;
+var tip=document.getElementById('sliderTip');
+if(a>=7&&c>=7&&j>=7){ tip.textContent='三項都很穩，目標清楚就開始衝刺吧。'; return;}
+var min=Math.min(a,c,j);
+if(min===a){ tip.textContent='最弱的是行動力：先把第一步縮到五分鐘就能做完，做了再說。';}
+else if(min===c){ tip.textContent='最弱的是機會：機會不夠就先去人多的地方，開口問、主動提，機會是走出來的。';}
+else{ tip.textContent='最弱的是判斷力：每次行動後寫下結果，下一次判斷就會更準。';}
+}
+['rangeAction','rangeChance','rangeJudge'].forEach(function(id){
+document.getElementById(id).addEventListener('input',sliderTip);
+});
+sliderTip();
+/* 第六章一日清單 */
+var LSKEY='dan-koe-life-reset-v1';
+var boxes=document.querySelectorAll('.check-list input[type=checkbox]');
+function loadChecks(){
+var saved={};
+try{ saved=JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch(e){}
+boxes.forEach(function(b){ b.checked=!!saved[b.dataset.key];});
+updateDay();
+}
+function updateDay(){
+var total=boxes.length, done=0, saved={};
+boxes.forEach(function(b){
+b.closest('li').classList.toggle('done',b.checked);
+if(b.checked){ done++; saved[b.dataset.key]=true;}
+});
+try{ localStorage.setItem(LSKEY,JSON.stringify(saved));}catch(e){}
+document.getElementById('dayPct').textContent='完成 '+done+' / '+total;
+document.getElementById('dayBar').style.width=(done/total*100)+'%';
+document.getElementById('dayStamp').classList.toggle('show',done===total&&total>0);
+}
+boxes.forEach(function(b){ b.addEventListener('change',updateDay);});
+loadChecks();
+/* 第七章遊戲卡 */
+document.getElementById('genCard').addEventListener('click',function(){
+var v=function(id){ return document.getElementById(id).value.trim();};
+var vals={
+vision:v('gVision')||'還沒寫，現在就寫一句你想贏成的畫面',
+anti:v('gAnti')||'還沒寫，寫下什麼都不改會怎樣，提醒自己為什麼出發',
+year:v('gYear')||'還沒寫，寫下一年後要到哪裡',
+month:v('gMonth')||'還沒寫，寫下這個月要打贏哪一場',
+day:v('gDay')||'還沒寫，寫下一件每天都會做的小事',
+rule:v('gRule')||'還沒寫，寫下一條絕對不破的規矩'
+};
+document.getElementById('gcVision').textContent=vals.vision;
+document.getElementById('gcAnti').textContent=vals.anti;
+document.getElementById('gcYear').textContent=vals.year;
+document.getElementById('gcMonth').textContent=vals.month;
+document.getElementById('gcDay').textContent=vals.day;
+document.getElementById('gcRule').textContent=vals.rule;
+document.getElementById('gameCard').classList.add('show');
+document.getElementById('copyCard').disabled=false;
+document.getElementById('gameCard').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('copyCard').addEventListener('click',function(){
+var t=function(id){ return document.getElementById(id).textContent;};
+var text='\n願景：'+t('gcVision')+'\n反願景：'+t('gcAnti')+'\n一年任務：'+t('gcYear')+'\n一個月頭目戰：'+t('gcMonth')+'\n每日任務：'+t('gcDay')+'\n底線規則：'+t('gcRule');
+function done(){ document.getElementById('copyNote').classList.add('show');}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){ fallback();});
+}else{ fallback();}
+function fallback(){
+var ta=document.createElement('textarea');
+ta.value=text; document.body.appendChild(ta); ta.select();
+try{ document.execCommand('copy');}catch(e){}
+document.body.removeChild(ta); done();
+}
+});
+</script>
+<script>
+(function () {
+var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+function wrapText(node) {
+var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+var f = document.createDocumentFragment(), last = 0, m;
+while ((m = PAT.exec(t))) {
+if (m[0].length < 2) continue;
+f.appendChild(document.createTextNode(t.slice(last, m.index)));
+var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+last = m.index + m[0].length;
+}
+f.appendChild(document.createTextNode(t.slice(last)));
+node.parentNode.replaceChild(f, node);
+}
+var root = document.querySelector('main') || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+while ((n = w.nextNode())) if (n.nodeValue.trim() &&!n.parentElement.closest(SKIP)) list.push(n);
+list.forEach(wrapText);
+root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+while ((x = tw.nextNode())) if (x.nodeValue.trim() &&!x.parentElement.closest('.nw')) lastNode = x;
+if (!lastNode) return;
+var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v)? 5: 4;
+if (v.length <= k) return;
+var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+});
+})();
+</script>
+</body>
+</html>

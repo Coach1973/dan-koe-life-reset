@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出圖清單｜一天，重啟人生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Noto Sans TC",sans-serif;background:#fff8ec;color:#2c2620;font-size:22px;line-height:1.7;margin:0;padding:40px 20px}
+.wrap{max-width:900px;margin:0 auto}
+h1{color:#17324f;font-size:36px}
+h2{color:#17324f;font-size:26px;margin-top:40px}
+p{font-size:22px}
+.card{background:#fff;border:2px solid #e8d9b8;border-radius:18px;padding:26px;margin-top:20px}
+.card .meta{font-size:20px;color:#5c5344}
+pre{white-space:pre-wrap;word-break:break-word;background:#fdf3d8;border:1px solid #e8d9b8;border-radius:12px;padding:18px;font-size:20px;font-family:inherit}
+button{background:#17324f;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:22px;font-family:inherit;cursor:pointer;margin-top:12px}
+button.gold{background:#b97f1e}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>出圖清單｜一天，重啟人生</h1>
+<p>這一頁的性質：把 Dan Koe 的文章變成互動式教學網頁，給想要在一天裡重新整理人生方向的讀者，感覺要溫暖、明亮、有希望，像清晨的日出一樣。</p>
+<p>所以畫風選：暖金與深藍水彩插畫，因為主色是暖金加深藍，水彩的柔和感配得上「重啟人生」的溫度；四張圖同一位作者、同一個色系，畫面裡不放任何文字。</p>
+<p>總共 4 張。</p>
+<button id="copyAll" type="button">一鍵複製整份清單</button>
+
+<div class="card" id="card-IMG-001">
+<h2>IMG-001｜首屏主視覺</h2>
+<p class="meta">對應區塊：首屏｜類型：概念｜比例：16:9｜參考照片：無</p>
+<pre id="prompt-IMG-001">Warm golden watercolor illustration, a hiker with a backpack standing on a mountain trail at sunrise, looking out over layers of misty mountains glowing in warm gold and soft blue, wildflowers along the path, hopeful and bright morning atmosphere, deep navy blue and warm gold palette, soft watercolor washes, no text, no watermark, no letters</pre>
+<p>中文說明：一個人站在山頂看日出，象徵新的一天、新的開始。</p>
+<button type="button" data-copy="prompt-IMG-001">複製這條指令</button>
+</div>
+
+<div class="card" id="card-IMG-002">
+<h2>IMG-002｜第一章：先變成那個人</h2>
+<p class="meta">對應區塊：第一章｜類型：概念｜比例：16:9｜參考照片：無</p>
+<pre id="prompt-IMG-002">Warm golden watercolor illustration, a young person in a mustard yellow sweater standing in a bright cozy room, looking into a large vintage wooden mirror, the reflection in the mirror shows the same person standing taller and smiling with quiet confidence, potted plants on the windowsill, soft morning light, deep navy blue and warm gold palette, gentle watercolor texture, no text, no watermark, no letters</pre>
+<p>中文說明：照鏡子看見更自信的自己，象徵先換身分、再換行動。</p>
+<button type="button" data-copy="prompt-IMG-002">複製這條指令</button>
+</div>
+
+<div class="card" id="card-IMG-003">
+<h2>IMG-003｜第五章：控制迴圈</h2>
+<p class="meta">對應區塊：第五章｜類型：概念｜比例：3:2｜參考照片：無</p>
+<pre id="prompt-IMG-003">Warm golden watercolor illustration, a small wooden sailing ship with white sails sailing on a calm sea toward a glowing lighthouse on rocky shore, a large ornate golden compass rose in the foreground, soft clouds and tiny golden stars in a pale blue sky, deep navy blue and warm gold palette, dreamy watercolor washes, no text, no watermark, no letters</pre>
+<p>中文說明：帆船朝燈塔航行、羅盤在前景，象徵目標、判斷與不斷修正的迴圈。</p>
+<button type="button" data-copy="prompt-IMG-003">複製這條指令</button>
+</div>
+
+<div class="card" id="card-IMG-004">
+<h2>IMG-004｜第七章：人生遊戲</h2>
+<p class="meta">對應區塊：第七章｜類型：概念｜比例：16:9｜參考照片：無</p>
+<pre id="prompt-IMG-004">Warm golden watercolor illustration, a winding stone path with small colorful flags climbing green rolling hills toward a golden castle on the hilltop, pine trees and wildflowers along the way, soft morning light, deep navy blue and warm gold palette, playful storybook watercolor style, no text, no watermark, no letters</pre>
+<p>中文說明：插著旗子的小路通往山頂城堡，象徵一關一關打的人生遊戲。</p>
+<button type="button" data-copy="prompt-IMG-004">複製這條指令</button>
+</div>
+
+<h2>JSON 陣列</h2>
+<pre id="jsonBlock">[
+  {"id":"IMG-001","file":"images/IMG-001.webp","section":"首屏","type":"概念","ratio":"16:9","ref":"無","prompt":"Warm golden watercolor illustration, a hiker with a backpack standing on a mountain trail at sunrise, looking out over layers of misty mountains glowing in warm gold and soft blue, wildflowers along the path, hopeful and bright morning atmosphere, deep navy blue and warm gold palette, soft watercolor washes, no text, no watermark, no letters","caption":"一個人站在山頂看日出，象徵新的一天、新的開始。","alt":"一個人背著背包站在山頂，看著日出照亮層層山巒"},
+  {"id":"IMG-002","file":"images/IMG-002.webp","section":"第一章","type":"概念","ratio":"16:9","ref":"無","prompt":"Warm golden watercolor illustration, a young person in a mustard yellow sweater standing in a bright cozy room, looking into a large vintage wooden mirror, the reflection in the mirror shows the same person standing taller and smiling with quiet confidence, potted plants on the windowsill, soft morning light, deep navy blue and warm gold palette, gentle watercolor texture, no text, no watermark, no letters","caption":"照鏡子看見更自信的自己，象徵先換身分、再換行動。","alt":"一個人站在大鏡子前，看見鏡子裡更自信的自己"},
+  {"id":"IMG-003","file":"images/IMG-003.webp","section":"第五章","type":"概念","ratio":"3:2","ref":"無","prompt":"Warm golden watercolor illustration, a small wooden sailing ship with white sails sailing on a calm sea toward a glowing lighthouse on rocky shore, a large ornate golden compass rose in the foreground, soft clouds and tiny golden stars in a pale blue sky, deep navy blue and warm gold palette, dreamy watercolor washes, no text, no watermark, no letters","caption":"帆船朝燈塔航行、羅盤在前景，象徵目標、判斷與不斷修正的迴圈。","alt":"一艘帆船朝著發光的燈塔航行，左邊有一個金色羅盤"},
+  {"id":"IMG-004","file":"images/IMG-004.webp","section":"第七章","type":"概念","ratio":"16:9","ref":"無","prompt":"Warm golden watercolor illustration, a winding stone path with small colorful flags climbing green rolling hills toward a golden castle on the hilltop, pine trees and wildflowers along the way, soft morning light, deep navy blue and warm gold palette, playful storybook watercolor style, no text, no watermark, no letters","caption":"插著旗子的小路通往山頂城堡，象徵一關一關打的人生遊戲。","alt":"一條插著旗子的小路蜿蜒上山，通往山頂的金色城堡"}
+]</pre>
+<button class="gold" type="button" data-copy="jsonBlock">複製 JSON 陣列</button>
+</div>
+<script>
+function copyText(t,btn){
+  function ok(){ var o=btn.textContent; btn.textContent='已複製'; setTimeout(function(){ btn.textContent=o; },1500); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok); }
+  else{ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); ok(); }
+}
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){ copyText(document.getElementById(b.dataset.copy).textContent,b); });
+});
+document.getElementById('copyAll').addEventListener('click',function(){
+  var t='';
+  document.querySelectorAll('.card pre').forEach(function(p){ t+=p.textContent+'\n\n'; });
+  copyText(t,this);
+});
+</script>
+</body>
+</html>
